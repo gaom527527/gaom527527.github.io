@@ -84,9 +84,6 @@ header a{text-decoration:none}
 .hb img.half{left:auto;right:0;width:min(58%,860px);object-position:50% 22%;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}
 @media(max-width:860px){.hb img.half{width:100%;-webkit-mask:none;mask:none}}
 #top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b0b0bd9 0%,#0b0b0b40 34%,#0b0b0b33 55%,#0b0b0bf5 92%),linear-gradient(90deg,#0b0b0bb0,#0b0b0b00 60%)}
-.trail{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.trail img{position:absolute;width:clamp(130px,13vw,210px);aspect-ratio:3/4;object-fit:cover;translate:-50% -50%;box-shadow:0 24px 50px #000b;animation:trl 1.3s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes trl{0%{opacity:0;scale:.3;rotate:var(--r)}14%{opacity:1;scale:1.04}60%{opacity:1;scale:1}100%{opacity:0;scale:.86;rotate:calc(var(--r)*-1);translate:-50% -20%}}
 .ht,.hl{position:relative}
 .ht{padding:112px var(--pad) 0;max-width:1480px;width:100%;margin:0 auto}
 .ht .k{font-size:14px;color:#cfcdc7;margin:0 0 14px}
@@ -115,7 +112,6 @@ body.go .ht h1 i{transform:none}
     <img src="img/melt-cover.webp" alt="">
     <img class="half" src="img/else-model.webp" alt="">
   </div>
-  <div class="trail" id="trail" aria-hidden="true"></div>
   <div class="ht">
     <p class="k">김가온 · Communication Design · 2026</p>
     <h1 class="serif"><span><i>Portfolio</i></span></h1>
@@ -880,13 +876,6 @@ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==
 
 /* scroll-driven loop */
 const pars=$$('.par'),ops=$$('.op-img');
-
-/* A. hero image trail */
-const trail=$('#trail'),TR=['poster-3','page-28','melt-camp-1','page-22','else-coast','page-40','melt-camp-2','poster-1','page-16','melt-still-2','else-interior','page-34','mem-missed-b','page-46','poster-2','page-49'];
-let tlx=-999,tly=-999,tk=0;
-if(FINE&&!RM)$('#top').addEventListener('pointermove',e=>{if(e.target.closest('.hl'))return;const r=trail.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
- if(Math.hypot(x-tlx,y-tly)<95)return;tlx=x;tly=y;const im=new Image();im.src=`img/${TR[tk++%TR.length]}.webp`;im.alt='';im.style.left=x+'px';im.style.top=y+'px';im.style.setProperty('--r',(Math.random()*16-8).toFixed(1)+'deg');
- im.addEventListener('animationend',()=>im.remove());trail.appendChild(im);if(trail.children.length>14)trail.firstChild.remove()});
 
 /* B. shooting star + memory lens */
 const shoot=$('#shoot');
