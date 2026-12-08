@@ -217,6 +217,14 @@ a.chip{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 70%,#fff)}a.ch
 .hs-tr::-webkit-scrollbar{display:none}
 .hs-tr.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 .hs-tr figure{margin:0;flex:none;width:min(68vw,880px);scroll-snap-align:start}
+.hs-tr figure.sp{width:min(80vw,calc(62svh*1.5),1020px)}
+.hs-tr figure.sp img{height:auto;aspect-ratio:2126/1417;object-fit:contain;background:#fff;box-shadow:0 24px 50px #000a}
+.btabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 var(--pad) 22px;max-width:1480px;margin:0 auto}
+.btabs button{font:inherit;font-size:14px;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:40px;padding:8px 16px 8px 12px;min-height:40px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:color .25s,background .25s,border-color .25s}
+.btabs button span{font-size:12px;opacity:.7}
+.btabs button:hover{color:var(--ink)}
+.btabs button[aria-selected=true]{background:#2440e6;border-color:#2440e6;color:#fff}
+.btabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .hs-tr figure:last-child{margin-right:var(--pad)}
 .hs-tr figure.intro{width:min(36vw,400px);align-self:center}
 .hs-tr img{width:100%;height:min(62svh,560px);object-fit:cover;background:#111;-webkit-user-drag:none;user-select:none}
@@ -226,8 +234,8 @@ a.chip{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 70%,#fff)}a.ch
 .hs-c .pr{flex:1;height:1px;background:var(--line);position:relative}
 .hs-c .pr i{position:absolute;inset:0;background:var(--ink);transform-origin:0;transform:scaleX(.2);transition:transform .3s}
 .hs-tr:focus-visible{box-shadow:inset 0 0 0 2px var(--line)}
-@media(max-width:860px){.hs-tr figure{width:82vw}.hs-tr figure.intro{width:72vw}.hs-tr img,.hs-tr .typ{height:auto;aspect-ratio:4/3}}
-.cmp{max-width:560px;margin-left:auto;position:relative;overflow:hidden;user-select:none;touch-action:pan-y;aspect-ratio:424/523;cursor:ew-resize}
+@media(max-width:860px){.hs-tr figure.sp{width:88vw}.hs-tr figure{width:82vw}.hs-tr figure.intro{width:72vw}.hs-tr img,.hs-tr .typ{height:auto;aspect-ratio:4/3}}
+.cmp{max-width:560px;margin-left:auto;position:relative;overflow:hidden;user-select:none;touch-action:pan-y;aspect-ratio:1063/1417;cursor:ew-resize}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cmp .b{clip-path:inset(0 0 0 50%)}
 .cmp .hd{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px)}
@@ -257,14 +265,68 @@ a.chip{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 70%,#fff)}a.ch
   </div>
 
   <div class="hs" id="hs">
-      <div class="hs-tr" id="hst" tabindex="0" aria-label="MEMENTO 펼침면, 좌우로 넘기기">
-        <figure class="intro txt"><h3>READING RHYTHM</h3><p style="font-size:19px">이미지를 보는 시간과<br>문장을 읽는 시간을 교차한다.</p><p class="lab" style="color:var(--ink)">사진을 한쪽에 두고 다른 쪽을 글과 여백으로 남겨 시선의 속도를 늦춘다. 다음 장면에서는 양면을 하나의 이미지로 채워 몰입을 만든다.</p></figure>
-        <figure><img src="img/mem-spread-book.webp" alt="버터 정물과 에세이 펼침면 목업" data-z loading="lazy"><figcaption class="cap">Reading spread / pp. 10–11</figcaption></figure>
-        <figure><img src="img/mem-spread-flat.webp" alt="pp.10–11 원본 펼침면" data-z loading="lazy"><figcaption class="cap">pp. 10–11 / 사진과 에세이</figcaption></figure>
-        <figure><div class="typ"><img src="img/mem-type-title.webp" alt="필기체 제목 확대" loading="lazy"><img src="img/mem-type-body.webp" alt="한글 본문 확대" loading="lazy"></div><figcaption class="cap">Type in the book — 필기체 제목은 사진의 곡선과 이어지고, 작은 한글 본문은 여백 속에서 읽는 속도를 늦춘다.</figcaption></figure>
-        <figure><img src="img/mem-doubt.webp" alt="DOUBT 토마토 펼침면" data-z loading="lazy"><figcaption class="cap">DOUBT / pp. 38–39 / 펼침면 목업</figcaption></figure>
+      <div class="btabs" id="btabs" role="tablist" aria-label="MEMENTO 챕터"><button role="tab" data-k="0" aria-selected="true"><span>01</span>Remember</button><button role="tab" data-k="9" aria-selected="false"><span>02</span>Missed</button><button role="tab" data-k="18" aria-selected="false"><span>03</span>Doubt</button><button role="tab" data-k="25" aria-selected="false"><span>04</span>Changed</button><button role="tab" data-k="32" aria-selected="false"><span>05</span>Mixed</button><button role="tab" data-k="39" aria-selected="false"><span>06</span>Certain</button><button role="tab" data-k="48" aria-selected="false"><span>+</span>Compared · Record</button></div>
+      <div class="hs-tr" id="hst" tabindex="0" aria-label="MEMENTO 전체 펼침면, 좌우로 넘기기">
+        <figure class="intro txt"><h3>THE WHOLE BOOK · 112 PAGES</h3><p style="font-size:19px">이미지를 보는 시간과<br>문장을 읽는 시간을 교차한다.</p><p class="lab" style="color:var(--ink)">사진을 한쪽에 두고 다른 쪽을 글과 여백으로 남겨 시선의 속도를 늦춘다. 다음 장면에서는 양면을 하나의 이미지로 채워 몰입을 만든다.</p><p class="lab">위 챕터를 눌러 바로 이동하고, 펼침면을 누르면 원본 크기로 읽을 수 있어요.</p></figure>
+        <figure class="sp" data-ch="Remember" data-pp="p. 1"><img src="img/mem-s-00.webp" data-full="img/mem-l-00.webp" alt="MEMENTO p. 1 · Remember" data-z loading="lazy" draggable="false"><figcaption class="cap">p. 1 · Remember</figcaption></figure>
+        <figure class="sp" data-ch="Remember" data-pp="pp. 2–3"><img src="img/mem-s-01.webp" data-full="img/mem-l-01.webp" alt="MEMENTO pp. 2–3 · Remember" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 2–3 · Remember</figcaption></figure>
+        <figure class="sp" data-ch="Remember" data-pp="pp. 4–5"><img src="img/mem-s-02.webp" data-full="img/mem-l-02.webp" alt="MEMENTO pp. 4–5 · Remember" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 4–5 · Remember</figcaption></figure>
+        <figure class="sp" data-ch="Remember" data-pp="pp. 6–7"><img src="img/mem-s-03.webp" data-full="img/mem-l-03.webp" alt="MEMENTO pp. 6–7 · Remember" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 6–7 · Remember</figcaption></figure>
+        <figure class="sp" data-ch="Remember" data-pp="pp. 8–9"><img src="img/mem-s-04.webp" data-full="img/mem-l-04.webp" alt="MEMENTO pp. 8–9 · Remember" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 8–9 · Remember</figcaption></figure>
+        <figure class="sp" data-ch="Remember" data-pp="pp. 10–11"><img src="img/mem-s-05.webp" data-full="img/mem-l-05.webp" alt="MEMENTO pp. 10–11 · Remember" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 10–11 · Remember</figcaption></figure>
+        <figure class="sp" data-ch="Remember" data-pp="pp. 12–13"><img src="img/mem-s-06.webp" data-full="img/mem-l-06.webp" alt="MEMENTO pp. 12–13 · Remember" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 12–13 · Remember</figcaption></figure>
+        <figure class="sp" data-ch="Remember" data-pp="pp. 14–15"><img src="img/mem-s-07.webp" data-full="img/mem-l-07.webp" alt="MEMENTO pp. 14–15 · Remember" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 14–15 · Remember</figcaption></figure>
+        <figure class="sp" data-ch="Remember" data-pp="pp. 16–17"><img src="img/mem-s-08.webp" data-full="img/mem-l-08.webp" alt="MEMENTO pp. 16–17 · Remember" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 16–17 · Remember</figcaption></figure>
+        <figure class="sp" data-ch="Missed" data-pp="pp. 18–19"><img src="img/mem-s-09.webp" data-full="img/mem-l-09.webp" alt="MEMENTO pp. 18–19 · Missed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 18–19 · Missed</figcaption></figure>
+        <figure class="sp" data-ch="Missed" data-pp="pp. 20–21"><img src="img/mem-s-10.webp" data-full="img/mem-l-10.webp" alt="MEMENTO pp. 20–21 · Missed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 20–21 · Missed</figcaption></figure>
+        <figure class="sp" data-ch="Missed" data-pp="pp. 22–23"><img src="img/mem-s-11.webp" data-full="img/mem-l-11.webp" alt="MEMENTO pp. 22–23 · Missed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 22–23 · Missed</figcaption></figure>
+        <figure class="sp" data-ch="Missed" data-pp="pp. 24–25"><img src="img/mem-s-12.webp" data-full="img/mem-l-12.webp" alt="MEMENTO pp. 24–25 · Missed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 24–25 · Missed</figcaption></figure>
+        <figure class="sp" data-ch="Missed" data-pp="pp. 26–27"><img src="img/mem-s-13.webp" data-full="img/mem-l-13.webp" alt="MEMENTO pp. 26–27 · Missed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 26–27 · Missed</figcaption></figure>
+        <figure class="sp" data-ch="Missed" data-pp="pp. 28–29"><img src="img/mem-s-14.webp" data-full="img/mem-l-14.webp" alt="MEMENTO pp. 28–29 · Missed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 28–29 · Missed</figcaption></figure>
+        <figure class="sp" data-ch="Missed" data-pp="pp. 30–31"><img src="img/mem-s-15.webp" data-full="img/mem-l-15.webp" alt="MEMENTO pp. 30–31 · Missed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 30–31 · Missed</figcaption></figure>
+        <figure class="sp" data-ch="Missed" data-pp="pp. 32–33"><img src="img/mem-s-16.webp" data-full="img/mem-l-16.webp" alt="MEMENTO pp. 32–33 · Missed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 32–33 · Missed</figcaption></figure>
+        <figure class="sp" data-ch="Missed" data-pp="pp. 34–35"><img src="img/mem-s-17.webp" data-full="img/mem-l-17.webp" alt="MEMENTO pp. 34–35 · Missed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 34–35 · Missed</figcaption></figure>
+        <figure class="sp" data-ch="Doubt" data-pp="pp. 36–37"><img src="img/mem-s-18.webp" data-full="img/mem-l-18.webp" alt="MEMENTO pp. 36–37 · Doubt" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 36–37 · Doubt</figcaption></figure>
+        <figure class="sp" data-ch="Doubt" data-pp="pp. 38–39"><img src="img/mem-s-19.webp" data-full="img/mem-l-19.webp" alt="MEMENTO pp. 38–39 · Doubt" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 38–39 · Doubt</figcaption></figure>
+        <figure class="sp" data-ch="Doubt" data-pp="pp. 40–41"><img src="img/mem-s-20.webp" data-full="img/mem-l-20.webp" alt="MEMENTO pp. 40–41 · Doubt" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 40–41 · Doubt</figcaption></figure>
+        <figure class="sp" data-ch="Doubt" data-pp="pp. 42–43"><img src="img/mem-s-21.webp" data-full="img/mem-l-21.webp" alt="MEMENTO pp. 42–43 · Doubt" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 42–43 · Doubt</figcaption></figure>
+        <figure class="sp" data-ch="Doubt" data-pp="pp. 44–45"><img src="img/mem-s-22.webp" data-full="img/mem-l-22.webp" alt="MEMENTO pp. 44–45 · Doubt" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 44–45 · Doubt</figcaption></figure>
+        <figure class="sp" data-ch="Doubt" data-pp="pp. 46–47"><img src="img/mem-s-23.webp" data-full="img/mem-l-23.webp" alt="MEMENTO pp. 46–47 · Doubt" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 46–47 · Doubt</figcaption></figure>
+        <figure class="sp" data-ch="Doubt" data-pp="pp. 48–49"><img src="img/mem-s-24.webp" data-full="img/mem-l-24.webp" alt="MEMENTO pp. 48–49 · Doubt" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 48–49 · Doubt</figcaption></figure>
+        <figure class="sp" data-ch="Changed" data-pp="pp. 50–51"><img src="img/mem-s-25.webp" data-full="img/mem-l-25.webp" alt="MEMENTO pp. 50–51 · Changed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 50–51 · Changed</figcaption></figure>
+        <figure class="sp" data-ch="Changed" data-pp="pp. 52–53"><img src="img/mem-s-26.webp" data-full="img/mem-l-26.webp" alt="MEMENTO pp. 52–53 · Changed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 52–53 · Changed</figcaption></figure>
+        <figure class="sp" data-ch="Changed" data-pp="pp. 54–55"><img src="img/mem-s-27.webp" data-full="img/mem-l-27.webp" alt="MEMENTO pp. 54–55 · Changed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 54–55 · Changed</figcaption></figure>
+        <figure class="sp" data-ch="Changed" data-pp="pp. 56–57"><img src="img/mem-s-28.webp" data-full="img/mem-l-28.webp" alt="MEMENTO pp. 56–57 · Changed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 56–57 · Changed</figcaption></figure>
+        <figure class="sp" data-ch="Changed" data-pp="pp. 58–59"><img src="img/mem-s-29.webp" data-full="img/mem-l-29.webp" alt="MEMENTO pp. 58–59 · Changed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 58–59 · Changed</figcaption></figure>
+        <figure class="sp" data-ch="Changed" data-pp="pp. 60–61"><img src="img/mem-s-30.webp" data-full="img/mem-l-30.webp" alt="MEMENTO pp. 60–61 · Changed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 60–61 · Changed</figcaption></figure>
+        <figure class="sp" data-ch="Changed" data-pp="pp. 62–63"><img src="img/mem-s-31.webp" data-full="img/mem-l-31.webp" alt="MEMENTO pp. 62–63 · Changed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 62–63 · Changed</figcaption></figure>
+        <figure class="sp" data-ch="Mixed" data-pp="pp. 64–65"><img src="img/mem-s-32.webp" data-full="img/mem-l-32.webp" alt="MEMENTO pp. 64–65 · Mixed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 64–65 · Mixed</figcaption></figure>
+        <figure class="sp" data-ch="Mixed" data-pp="pp. 66–67"><img src="img/mem-s-33.webp" data-full="img/mem-l-33.webp" alt="MEMENTO pp. 66–67 · Mixed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 66–67 · Mixed</figcaption></figure>
+        <figure class="sp" data-ch="Mixed" data-pp="pp. 68–69"><img src="img/mem-s-34.webp" data-full="img/mem-l-34.webp" alt="MEMENTO pp. 68–69 · Mixed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 68–69 · Mixed</figcaption></figure>
+        <figure class="sp" data-ch="Mixed" data-pp="pp. 70–71"><img src="img/mem-s-35.webp" data-full="img/mem-l-35.webp" alt="MEMENTO pp. 70–71 · Mixed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 70–71 · Mixed</figcaption></figure>
+        <figure class="sp" data-ch="Mixed" data-pp="pp. 72–73"><img src="img/mem-s-36.webp" data-full="img/mem-l-36.webp" alt="MEMENTO pp. 72–73 · Mixed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 72–73 · Mixed</figcaption></figure>
+        <figure class="sp" data-ch="Mixed" data-pp="pp. 74–75"><img src="img/mem-s-37.webp" data-full="img/mem-l-37.webp" alt="MEMENTO pp. 74–75 · Mixed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 74–75 · Mixed</figcaption></figure>
+        <figure class="sp" data-ch="Mixed" data-pp="pp. 76–77"><img src="img/mem-s-38.webp" data-full="img/mem-l-38.webp" alt="MEMENTO pp. 76–77 · Mixed" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 76–77 · Mixed</figcaption></figure>
+        <figure class="sp" data-ch="Certain" data-pp="pp. 78–79"><img src="img/mem-s-39.webp" data-full="img/mem-l-39.webp" alt="MEMENTO pp. 78–79 · Certain" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 78–79 · Certain</figcaption></figure>
+        <figure class="sp" data-ch="Certain" data-pp="pp. 80–81"><img src="img/mem-s-40.webp" data-full="img/mem-l-40.webp" alt="MEMENTO pp. 80–81 · Certain" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 80–81 · Certain</figcaption></figure>
+        <figure class="sp" data-ch="Certain" data-pp="pp. 82–83"><img src="img/mem-s-41.webp" data-full="img/mem-l-41.webp" alt="MEMENTO pp. 82–83 · Certain" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 82–83 · Certain</figcaption></figure>
+        <figure class="sp" data-ch="Certain" data-pp="pp. 84–85"><img src="img/mem-s-42.webp" data-full="img/mem-l-42.webp" alt="MEMENTO pp. 84–85 · Certain" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 84–85 · Certain</figcaption></figure>
+        <figure class="sp" data-ch="Certain" data-pp="pp. 86–87"><img src="img/mem-s-43.webp" data-full="img/mem-l-43.webp" alt="MEMENTO pp. 86–87 · Certain" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 86–87 · Certain</figcaption></figure>
+        <figure class="sp" data-ch="Certain" data-pp="pp. 88–89"><img src="img/mem-s-44.webp" data-full="img/mem-l-44.webp" alt="MEMENTO pp. 88–89 · Certain" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 88–89 · Certain</figcaption></figure>
+        <figure class="sp" data-ch="Certain" data-pp="pp. 90–91"><img src="img/mem-s-45.webp" data-full="img/mem-l-45.webp" alt="MEMENTO pp. 90–91 · Certain" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 90–91 · Certain</figcaption></figure>
+        <figure class="sp" data-ch="Certain" data-pp="pp. 92–93"><img src="img/mem-s-46.webp" data-full="img/mem-l-46.webp" alt="MEMENTO pp. 92–93 · Certain" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 92–93 · Certain</figcaption></figure>
+        <figure class="sp" data-ch="Certain" data-pp="pp. 94–95"><img src="img/mem-s-47.webp" data-full="img/mem-l-47.webp" alt="MEMENTO pp. 94–95 · Certain" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 94–95 · Certain</figcaption></figure>
+        <figure class="sp" data-ch="Compared · Record" data-pp="pp. 96–97"><img src="img/mem-s-48.webp" data-full="img/mem-l-48.webp" alt="MEMENTO pp. 96–97 · Compared · Record" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 96–97 · Compared · Record</figcaption></figure>
+        <figure class="sp" data-ch="Compared · Record" data-pp="pp. 98–99"><img src="img/mem-s-49.webp" data-full="img/mem-l-49.webp" alt="MEMENTO pp. 98–99 · Compared · Record" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 98–99 · Compared · Record</figcaption></figure>
+        <figure class="sp" data-ch="Compared · Record" data-pp="pp. 100–101"><img src="img/mem-s-50.webp" data-full="img/mem-l-50.webp" alt="MEMENTO pp. 100–101 · Compared · Record" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 100–101 · Compared · Record</figcaption></figure>
+        <figure class="sp" data-ch="Compared · Record" data-pp="pp. 102–103"><img src="img/mem-s-51.webp" data-full="img/mem-l-51.webp" alt="MEMENTO pp. 102–103 · Compared · Record" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 102–103 · Compared · Record</figcaption></figure>
+        <figure class="sp" data-ch="Compared · Record" data-pp="pp. 104–105"><img src="img/mem-s-52.webp" data-full="img/mem-l-52.webp" alt="MEMENTO pp. 104–105 · Compared · Record" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 104–105 · Compared · Record</figcaption></figure>
+        <figure class="sp" data-ch="Compared · Record" data-pp="pp. 106–107"><img src="img/mem-s-53.webp" data-full="img/mem-l-53.webp" alt="MEMENTO pp. 106–107 · Compared · Record" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 106–107 · Compared · Record</figcaption></figure>
+        <figure class="sp" data-ch="Compared · Record" data-pp="pp. 108–109"><img src="img/mem-s-54.webp" data-full="img/mem-l-54.webp" alt="MEMENTO pp. 108–109 · Compared · Record" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 108–109 · Compared · Record</figcaption></figure>
+        <figure class="sp" data-ch="Compared · Record" data-pp="pp. 110–111"><img src="img/mem-s-55.webp" data-full="img/mem-l-55.webp" alt="MEMENTO pp. 110–111 · Compared · Record" data-z loading="lazy" draggable="false"><figcaption class="cap">pp. 110–111 · Compared · Record</figcaption></figure>
+        <figure class="sp" data-ch="Compared · Record" data-pp="p. 112"><img src="img/mem-s-56.webp" data-full="img/mem-l-56.webp" alt="MEMENTO p. 112 · Compared · Record" data-z loading="lazy" draggable="false"><figcaption class="cap">p. 112 · Compared · Record</figcaption></figure>
       </div>
-      <div class="hs-c"><span>끌거나, 휠을 굴리거나, 화살표로 넘겨 보세요</span><span class="pr"><i id="hsp"></i></span><span id="hsn">1 / 5</span><span class="nav2"><button id="hpv" aria-label="이전 펼침면">←</button><button id="hnx" aria-label="다음 펼침면">→</button></span></div>
+      <div class="hs-c"><span>끌거나, 휠을 굴리거나, 화살표로 넘겨 보세요</span><span class="pr"><i id="hsp"></i></span><span id="hsn">Remember · p. 1</span><span class="nav2"><button id="hpv" aria-label="이전 펼침면">←</button><button id="hnx" aria-label="다음 펼침면">→</button></span></div>
   </div>
 
   <div class="wrap">
@@ -275,8 +337,12 @@ a.chip{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 70%,#fff)}a.ch
       </div>
     </div>
     <div class="row">
-      <div class="s12 lens rv" id="doubt"><img class="lb" src="img/mem-doubt.webp" alt="" aria-hidden="true" loading="lazy"><img class="lt" id="lens" src="img/mem-doubt.webp" alt="DOUBT 펼침면" data-z loading="lazy"><span class="lh">기억은 일부만 선명하다 — 마우스를 움직여 장면을 떠올려 보세요</span></div>
+      <div class="s12 lens rv" id="doubt"><img class="lb" src="img/mem-s-19.webp" alt="" aria-hidden="true" loading="lazy"><img class="lt" id="lens" src="img/mem-s-19.webp" data-full="img/mem-l-19.webp" alt="DOUBT 펼침면" data-z loading="lazy"><span class="lh">기억은 일부만 선명하다 — 마우스를 움직여 장면을 떠올려 보세요</span></div>
       <p class="s12 cap" style="margin-top:0">↑ DOUBT / pp. 38–39 · 청록의 공간과 붉은 사물. 시선은 색의 대비를 따라 움직인다.</p>
+    </div>
+    <div class="row">
+      <div class="s4 txt rv"><h3>TYPE IN THE BOOK</h3><p style="font-size:clamp(19px,1.6vw,23px)">필기체 제목은 사진의 곡선과 이어지고,</p><p>작은 한글 본문은 여백 속에서 읽는 속도를 늦춘다.</p><p class="lab">p. 11 · 원본 300dpi 확대</p></div>
+      <div class="s8 rv"><img src="img/mem-type.webp" alt="p.11 필기체 제목과 한글 본문 확대" data-z loading="lazy" style="background:#fff"></div>
     </div>
     <div class="row">
       <div class="s4 txt rv"><h3>MAKING THE BOOK</h3><p style="font-size:19px">관찰 → 회상 → 비교 → 기록</p><p class="lab" style="color:var(--ink)">사진과 에세이를 교차하고, 같은 장면을 변형하거나 다시 배치했다. 후반의 비교 페이지와 기록 페이지에서 독자가 기억을 확인하도록 만들었다.</p></div>
@@ -697,8 +763,10 @@ document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-z],[
 const hst=$('#hst'),hsp=$('#hsp'),hsn=$('#hsn'),hfig=[...hst.children];
 const hIdx=()=>{const x=hst.scrollLeft;let b=0,d=1e9;hfig.forEach((f,i)=>{const dd=Math.abs(f.offsetLeft-hst.offsetLeft-x-0);if(dd<d){d=dd;b=i}});return b};
 const hGo=i=>{i=Math.max(0,Math.min(hfig.length-1,i));hst.scrollTo({left:hfig[i].offsetLeft-hfig[0].offsetLeft,behavior:RM?'auto':'smooth'})};
-const hUpd=()=>{const m=hst.scrollWidth-hst.clientWidth,p=m>0?hst.scrollLeft/m:0,n=Math.min(hfig.length,Math.round(p*(hfig.length-1))+1);hsp.style.transform=`scaleX(${Math.max(.2,p)})`;hsn.textContent=`${n} / ${hfig.length}`;$('#hpv').disabled=p<=.01;$('#hnx').disabled=p>=.99};
+const btabs=$$('#btabs button');
+const hUpd=()=>{const m=hst.scrollWidth-hst.clientWidth,p=m>0?hst.scrollLeft/m:0,f=hfig[hIdx()];hsp.style.transform=`scaleX(${Math.max(.02,p)})`;hsn.textContent=f.dataset.pp?`${f.dataset.ch} · ${f.dataset.pp}`:'Remember · p. 1';const k=hfig.indexOf(f)-1;let a=0;btabs.forEach((b,j)=>{if(k>=+b.dataset.k)a=j});btabs.forEach((b,j)=>b.setAttribute('aria-selected',j==a));$('#hpv').disabled=p<=.01;$('#hnx').disabled=p>=.99};
 hst.addEventListener('scroll',hUpd,{passive:true});hUpd();
+btabs.forEach(b=>b.onclick=()=>hGo(+b.dataset.k+1));
 $('#hpv').onclick=()=>hGo(hIdx()-1);$('#hnx').onclick=()=>hGo(hIdx()+1);
 hst.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();hGo(hIdx()+1)}if(e.key=='ArrowLeft'){e.preventDefault();hGo(hIdx()-1)}});
 /* vertical wheel turns one page at a time, then lets the page scroll at either end */
@@ -803,7 +871,7 @@ if(FINE&&!RM)$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r
 
 /* lightbox */
 const lb=$('#lb'),lbi=$('#lbi'),lbc=$('#lbc');let li=0,list=[];
-const show=i=>{list=$$('img[data-z]');li=(i+list.length)%list.length;const im=list[li];lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lbc.textContent=`${im.alt} · ${li+1} / ${list.length}`};
+const show=i=>{list=$$('img[data-z]');li=(i+list.length)%list.length;const im=list[li];lbi.src=im.dataset.full||im.currentSrc||im.src;lbi.alt=im.alt;lbc.textContent=`${im.alt} · ${li+1} / ${list.length}`};
 document.addEventListener('click',e=>{const im=e.target.closest('img[data-z]');if(!im)return;show($$('img[data-z]').indexOf(im));lb.classList.add('on');$('#lbx').focus()});
 const close=()=>lb.classList.remove('on');
 $('#lbx').onclick=close;$('#lbp').onclick=()=>show(li-1);$('#lbn').onclick=()=>show(li+1);
